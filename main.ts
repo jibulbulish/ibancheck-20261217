@@ -2,6 +2,8 @@
 // Fastest bulk IBAN checksum validator: one pass, chunked mod-97.
 // Spaces are stripped and letters uppercased while scanning, so no
 // intermediate strings are built per line beyond the output buffer.
+// The mod-97 runs in place over the rotated IBAN, two digits at a
+// time for letters, which keeps bulk files to a single linear pass.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 
 function checkLine(raw: string): string {
